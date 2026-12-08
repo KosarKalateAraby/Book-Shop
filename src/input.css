@@ -1,0 +1,27 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Kalameh";
+  src: url("../assets/fonts/Kalameh/Kalameh-Bold.ttf") format("ttf");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "vazir";
+  src: url("../assets/fonts/Vazir/Vazir-Light.woff2") format("woff2");
+  font-weight: 300;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "vazir";
+  src: url("../assets/fonts/Vazir/Vazir-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@theme {
+  --font-kalameh: "Kalameh";
+  --font-vazir: "Vazir";
+}

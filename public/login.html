@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="fa-IR" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ورود</title>
+    <script defer src="./js/index.js"></script>
+    <link href="output.css" rel="stylesheet" />
+  </head>
+  <body class="p-10 bg-[#F7F8F8] font-vazir">
+    <p class="text-center text-[31px] mb-24 font-kalameh">
+      پروژه کتابخانه | دانشجویان بوتواستارت
+    </p>
+
+    <form
+    id="LoginForm"
+      action=""
+      class="w-[470px] h-[523px] bg-white border border-[#E4E4E4] rounded-[40px] mx-auto my-auto px-7 py-6"
+    >
+      <div class="flex flex-col gap-2.5 justify-center items-center mt-[30px]">
+        <img
+          src="./assets/img/Union.png"
+          alt="logo"
+          class="w-[80px] h-[84.47px]"
+        />
+        <p class="text-2xl">فرم ورود</p>
+      </div>
+
+      <div class="flex flex-col gap-3.5 mt-16">
+        <input
+          type="text"
+          id="UserNameLogIn"
+          placeholder="نام کاربری"
+          class="basis-1/3 py-3.5 px-3.5 rounded-[15px] bg-[#F2F2F2] font-normal placeholder:text-[#28282880] focus:outline-none"
+        />
+        <input
+          type="password"
+          id="UserPassLogIn"
+          placeholder="رمز عبور"
+          class="basis-1/3 py-3.5 px-3.5 rounded-[15px] bg-[#F2F2F2] font-normal placeholder:text-[#28282880] focus:outline-none"
+        />
+      </div>
+      <div class="flex flex-col gap-3.5 mt-10">
+        <button
+          type="submit"
+          class="basis-1/2 bg-[#8E51FF] py-3.5 px-3.5 rounded-[15px] text-xl text-white cursor-pointer hover:bg-[#7342cd] font-medium"
+        >
+          ورود
+        </button>
+        <a
+          href="./register.html"
+          class="basis-1/2 text-[#3A8BED] text-[16px] font-normal"
+          >ایجاد حساب کاربری!</a
+        >
+      </div>
+    </form>
+  </body>
+</html>

@@ -1,0 +1,98 @@
+[
+  {
+    "id": "def093ac-070c-4981-b8ce-dd8f243aedbf",
+    "title": "فراتر از من",
+    "summary": "",
+    "author": "محمد بصیری",
+    "price": 120,
+    "quantity": 10
+  },
+  {
+    "id": "0c5ce46d-ca32-4eb2-a694-562ca61c3cad",
+    "title": "هنر شفاف اندیشیدن",
+    "summary": "",
+    "author": "رولف دوبلی",
+    "price": 220,
+    "quantity": 20
+  },
+  {
+    "id": "054b3b57-b6b3-48be-8429-6c14911cb8b0",
+    "title": "تکه‌های شیشه",
+    "summary": "",
+    "author": "کوثر کلاته عربی",
+    "price": 330,
+    "quantity": 30
+  },
+  {
+    "id": "1b32401f-0fa7-496c-969f-1f18ba61d18c",
+    "title": "بامداد خمار",
+    "summary": "",
+    "author": "فتانه حاج سید جوادی",
+    "price": 440,
+    "quantity": 40
+  },
+  {
+    "id": "b06d4118-3df5-4f83-b8a1-6f45117e4305",
+    "title": "بوف کور",
+    "summary": "",
+    "author": "صادق هدایت",
+    "price": 210,
+    "quantity": 10
+  },
+  {
+    "id": "85c36e71-75da-4523-8762-555778dd407b",
+    "title": "سووشون",
+    "summary": "سیمین دانشور",
+    "author": "",
+    "price": 310,
+    "quantity": 20
+  },
+  {
+    "id": "aee5d05c-8973-4af3-bc01-be18efecf872",
+    "title": "چشم‌هایش",
+    "summary": "بزرگ علوی",
+    "author": "",
+    "price": 100,
+    "quantity": 10
+  },
+  {
+    "id": "e353512f-275f-4270-ba0b-91470ba48c90",
+    "title": "کلیدر",
+    "summary": "محمود دولت‌آبادی",
+    "author": "",
+    "price": 220,
+    "quantity": 20
+  },
+  {
+    "id": "af3b6f31-be53-42dd-a352-d5968ab03d0f",
+    "title": "شازده کوچولو",
+    "summary": "آنتوان دوسنت اگزوپری",
+    "author": "",
+    "price": 220,
+    "quantity": 30
+  },
+  {
+    "id": "276b79d6-ed29-4db0-b2b5-11bb88accee7",
+    "title": "جای خالی سلوچ",
+    "summary": "محمود دولت‌آبادی",
+    "author": "",
+    "price": 210,
+    "quantity": 10
+  },
+  {
+    "id": "66e8eb16-d113-4b49-994c-62a78c3c2e71",
+    "title": "همسایه‌ها",
+    "summary": "احمد محمود",
+    "author": "",
+    "price": 100,
+    "quantity": 10
+  },
+  {
+    "id": "eafa1479-c627-4401-a951-fc80fa8ef702",
+    "title": "چهل طوطی",
+    "summary": "صادق همایونی",
+    "author": "",
+    "price": 110,
+    "quantity": 20
+  }
+]

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="fa-IR" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>کتاب‌ها</title>
+    <script defer src="./js/index.js"></script>
+    <link href="output.css" rel="stylesheet" />
+  </head>
+  <body class="font-vazir py-5 px-10 bg-[#F7F8F8]">
+    <!-- search -->
+    <div
+      class="flex justify-between border border-[#E4E4E4] rounded-2xl py-3 px-5 bg-white"
+    >
+      <div class="flex gap-3 justify-center items-center">
+        <img
+          src="./assets/img/icon-search.png"
+          alt="search icon"
+          class="w-6 h-6"
+        />
+        <input
+          type="text"
+          class="font-normal text-base focus:outline-none basis-1/2"
+          placeholder="جست‌وجو کتاب"
+        />
+      </div>
+      <div
+        class="flex justify-center items-center gap-2 border-r border-[#E4E4E4] px-2.5"
+      >
+        <img
+          src="./assets/img/milad-azami.png"
+          alt="milad azami"
+          class="w-[46px] h-[46px]"
+        />
+        <div class="flex flex-col">
+          <p class="text-base text-[#282828]">میلاد عظمی</p>
+          <p class="text-sm text-[#282828]">مدیر</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- title book table -->
+    <div class="flex justify-between mt-10">
+      <div class="flex gap-2">
+        <img
+          src="./assets/img/manage-icon.png"
+          alt="search icon"
+          class="w-[30px] h-[30px]"
+        />
+        <p class="text-2xl font-[300]">مدیریت کتاب‌ها</p>
+      </div>
+      <button
+        id="AddBookbtn"
+        type="button"
+        class="bg-[#8E51FF] text-white p-2.5 rounded-[10px] text-base font-light w-[132px] h-[45px] hover:bg-[#7342cd] hover:cursor-pointer"
+      >
+        افزودن کتاب
+      </button>
+    </div>
+
+    <!-- book table -->
+    <div class="overflow-hidden rounded-4xl mt-4.5 border border-[#E4E4E4]">
+      <table id="BookListTable" class="p-4 w-full table-fixed bg-white">
+        <thead class="rounded-4xl">
+          <tr class="bg-[#F2F2F2] text-right text-sm">
+            <th class="px-10 py-7 font-medium">نام کتاب</th>
+            <th class="px-10 py-7 font-medium">موجودی</th>
+            <th class="px-10 py-7 font-medium">قیمت</th>
+            <th class="px-10 py-7 font-medium">شناسه کتاب</th>
+            <th class="px-10 py-7 font-medium"></th>
+          </tr>
+        </thead>
+        <tbody id="BookListBody" class="divide-y divide-[#F2F2F2]"></tbody>
+      </table>
+    </div>
+
+    <!-- Pagination -->
+    <div id="Pagination" class="flex justify-between mt-7">
+      <div id="NextPage"></div>
+      <div id="PrevPage"></div>
+    </div>
+
+    <!-- Delete modal -->
+    <div
+      id="modalContent"
+      class="fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-center items-center opacity-0 pointer-events-none transition-all duration-300 ease-out z-50 [&.open]:opacity-100 [&.open]:pointer-events-auto"
+    >
+      <div
+        class="w-[472px] h-[338px] rounded-[30px] flex flex-col gap-12 justify-center items-center bg-white"
+      >
+        <img
+          src="./assets/img/delete-modal.png"
+          alt="delete book modal"
+          class="w-24 h-[97.83px]"
+        />
+        <div class="flex flex-col gap-5 justify-center items-center">
+          <p class="text-xl font-light">آیا از حذف این کتاب مطمئنید؟</p>
+          <div class="flex gap-2.5">
+            <button
+              id="ModalDeleteBtn"
+              class="bg-[#F43F5E] text-white p-2.5 w-[160px] h-[41px] rounded-[10px] hover:bg-[#cc3a52] cursor-pointer"
+            >
+              حذف
+            </button>
+            <button
+              id="ModalCancelBtn"
+              class="bg-[#DFDFDF] text-black p-2.5 w-[160px] h-[41px] rounded-[10px] hover:bg-[#c0bfbf] cursor-pointer"
+            >
+              لغو
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm modal -->
+    <div
+      id="ConfirmModal"
+      class="fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-center items-center opacity-0 pointer-events-none transition-all duration-300 ease-out z-100 [&.open]:opacity-100 [&.open]:pointer-events-auto"
+    >
+      <div
+        class="w-[472px] h-[338px] rounded-[30px] flex flex-col gap-12 justify-center items-center bg-white"
+      >
+        <img
+          src="./assets/img/delete-modal.png"
+          alt="delete book modal"
+          class="w-24 h-[97.83px]"
+        />
+        <div class="flex flex-col gap-5 justify-center items-center">
+          <p id="ModalText" class="text-xl font-light"></p>
+          <div class="flex gap-2.5">
+            <button
+              id="ConfirmBtn"
+              class="bg-[#00C950] text-white p-2.5 w-[160px] h-[41px] rounded-[10px] hover:bg-[#03a142] cursor-pointer"
+            >
+              تایید
+            </button>
+            <button
+              id="ConfirmCancelBtn"
+              class="bg-[#DFDFDF] text-black p-2.5 w-[160px] h-[41px] rounded-[10px] hover:bg-[#c0bfbf] cursor-pointer"
+            >
+              لغو
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- creat new book -->
+    <div
+      id="CreatNewBook"
+      class="fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-center items-center opacity-0 pointer-events-none transition-all duration-300 ease-out z-50 [&.open]:opacity-100 [&.open]:pointer-events-auto"
+    >
+      <div class="bg-white w-[460px] h-[577px] rounded-[30px] p-10">
+        <p class="text-center font-medium text-xl">ایجاد کتاب جدید</p>
+        <form id="NewBookForm" class="flex flex-col gap-6 mt-3">
+          <div class="flex flex-col gap-1.5">
+            <label for="NewBookName" class="text-sm font-medium"
+              >نام کتاب</label
+            >
+            <input
+              id="NewBookName"
+              type="text"
+              placeholder="نام کتاب"
+              class="bg-[#F2F2F2] rounded-lg p-2.5 font-light text-sm focus:outline-none"
+              required
+            />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="NewBookAuthor" class="text-sm font-medium"
+              >نام نویسنده</label
+            >
+            <input
+              id="NewBookAuthor"
+              type="text"
+              placeholder="نام نویسنده"
+              class="bg-[#F2F2F2] rounded-lg p-2.5 font-light text-sm focus:outline-none"
+              required
+            />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="NewBookSummary" class="text-sm font-medium"
+              >خلاصه</label
+            >
+            <textarea
+              id="NewBookSummary"
+              type="text"
+              placeholder="خلاصه"
+              class="bg-[#F2F2F2] rounded-lg p-2.5 font-light text-sm focus:outline-none h-[106px] resize-none overflow-y-auto"
+            ></textarea>
+          </div>
+
+          <div class="flex gap-2">
+            <div class="flex flex-col gap-2 basis-1/2">
+              <label for="NewBookNumber" class="text-sm font-medium"
+                >تعداد</label
+              >
+              <input
+                id="NewBookNumber"
+                type="number"
+                placeholder="تعداد"
+                class="bg-[#F2F2F2] rounded-lg p-2.5 font-light text-sm focus:outline-none"
+                required
+              />
+            </div>
+            <div class="flex flex-col gap-2 basis-1/2">
+              <label for="NewBookPrice" class="text-sm font-medium">قیمت</label>
+              <input
+                id="NewBookPrice"
+                type="number"
+                placeholder="قیمت"
+                class="bg-[#F2F2F2] rounded-lg p-2.5 font-light text-sm focus:outline-none"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="flex gap-2.5">
+            <button
+              type="submit"
+              class="bg-[#00C950] text-white text-sm font-medium p-2.5 basis-1/2 h-[42px] rounded-[10px] hover:bg-[#03a142] cursor-pointer"
+            >
+              ایجاد
+            </button>
+            <button
+              id="CancelNewBookBtn"
+              type="button"
+              class="bg-[#DFDFDF] text-[#282828CC] text-sm font-medium p-2.5 basis-1/2 h-[42px] rounded-[10px] hover:bg-[#c0bfbf] cursor-pointer"
+            >
+              انصراف
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- edit book -->
+    <div
+      id="EditBook"
+      class="fixed inset-0 bg-black/50 backdrop-blur-sm flex justify-center items-center opacity-0 pointer-events-none transition-all duration-300 ease-out z-50 [&.open]:opacity-100 [&.open]:pointer-events-auto"
+    >
+      <div class="bg-white w-[460px] h-[577px] rounded-[30px] p-10">
+        <p class="text-center font-medium text-xl">ویرایش اطلاعات کتاب</p>
+        <form id="EditBookForm" class="flex flex-col gap-6 mt-3">
+          <div class="flex flex-col gap-1.5">
+            <label for="EditBookName" class="text-sm font-medium"
+              >نام کتاب</label
+            >
+            <input
+              id="EditBookName"
+              type="text"
+              placeholder="نام کتاب"
+              class="bg-[#F2F2F2] rounded-lg p-2.5 font-light text-sm focus:outline-none"
+              required
+            />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="EditBookAuthor" class="text-sm font-medium"
+              >نام نویسنده</label
+            >
+            <input
+              id="EditBookAuthor"
+              type="text"
+              placeholder="نام نویسنده"
+              class="bg-[#F2F2F2] rounded-lg p-2.5 font-light text-sm focus:outline-none"
+              required
+            />
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label for="EditBookSummary" class="text-sm font-medium"
+              >خلاصه</label
+            >
+            <textarea
+              id="EditBookSummary"
+              type="text"
+              placeholder="خلاصه"
+              class="bg-[#F2F2F2] rounded-lg p-2.5 font-light text-sm focus:outline-none h-[106px] resize-none overflow-y-auto"
+            >
+            </textarea>
+          </div>
+
+          <div class="flex gap-2">
+            <div class="flex flex-col gap-2 basis-1/2">
+              <label for="EditBookNumber" class="text-sm font-medium"
+                >تعداد</label
+              >
+              <input
+                id="EditBookNumber"
+                type="number"
+                placeholder="تعداد"
+                class="bg-[#F2F2F2] rounded-lg p-2.5 font-light text-sm focus:outline-none"
+                required
+              />
+            </div>
+            <div class="flex flex-col gap-2 basis-1/2">
+              <label for="EditBookPrice" class="text-sm font-medium"
+                >قیمت</label
+              >
+              <input
+                id="EditBookPrice"
+                type="number"
+                placeholder="قیمت"
+                class="bg-[#F2F2F2] rounded-lg p-2.5 font-light text-sm focus:outline-none"
+                required
+              />
+            </div>
+          </div>
+
+          <div class="flex gap-2.5">
+            <button
+              class="bg-[#2B7FFF] text-white text-sm font-medium p-2.5 basis-1/2 h-[42px] rounded-[10px] hover:bg-[#2165cb] cursor-pointer"
+            >
+              اعمال تغییرات
+            </button>
+            <button
+              id="CancelEditBookBtn"
+              class="bg-[#DFDFDF] text-[#282828CC] text-sm font-medium p-2.5 basis-1/2 h-[42px] rounded-[10px] hover:bg-[#c0bfbf] cursor-pointer"
+            >
+              انصراف
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </body>
+</html>
